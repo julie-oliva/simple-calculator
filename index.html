@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator - by Leng 💖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#ffe4ef;padding:16px}
+.card{max-width:380px;margin:0 auto;background:white;border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(255,46,126,.15)}
+h1{text-align:center;color:#ff2e7e;font-size:24px}
+p{text-align:center;color:#888;font-size:13px;margin:5px 0 15px}
+#display{width:100%;padding:15px;font-size:26px;text-align:right;border:2px solid #ffe0ec;border-radius:14px;background:#fffafc;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+button{padding:16px;border:none;border-radius:12px;font-size:18px;font-weight:bold;background:#fff0f5;cursor:pointer}
+button.op{background:#ff2e7e;color:white}
+button.eq{background:#111;color:white}
+button.clear{background:#ffd6e7}
+.footer{text-align:center;font-size:12px;color:#aaa;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🧮 Calculator</h1>
+<p>by Leng 💖</p>
+<input id="display" readonly placeholder="0">
+<div class="grid">
+<button class="clear" onclick="clr()">C</button>
+<button onclick="add('(')">(</button>
+<button onclick="add(')')">)</button>
+<button class="op" onclick="add('/')">÷</button>
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="op" onclick="add('*')">×</button>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="op" onclick="add('-')">-</button>
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="op" onclick="add('+')">+</button>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button onclick="del()">⌫</button>
+<button class="eq" onclick="calc()">=</button>
+</div>
+<p class="footer">Made by Leng • Masbate 💖<br>© 2026 LENG. All Rights Reserved.</p>
+</div>
+<script>
+let d=document.getElementById('display');
+function add(v){d.value+=v}
+function clr(){d.value=''}
+function del(){d.value=d.value.slice(0,-1)}
+function calc(){try{d.value=eval(d.value)}catch(e){d.value='Error'}}
+</script>
+</body>
+  </html>
